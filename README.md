@@ -132,3 +132,7 @@ To check how a PDF gets reflowed without a browser:
 ```bash
 PDFJS_DIR=/path/to/pdfjs-dist node tools/test-reflow.mjs paper.pdf 1 3
 ```
+
+## License
+
+[MIT](LICENSE). The bundled pdf.js in `extension/lib/pdfjs/` keeps its own license (Apache-2.0), and the fonts, character maps and decoders inside it have their license files alongside them.
