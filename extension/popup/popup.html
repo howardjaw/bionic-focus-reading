@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bionic</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark"><b>Bi</b></span><span>Bionic</span></div>
+    <label class="switch" title="Bionic text everywhere"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+
+  <section id="pdfCta" hidden>
+    <button class="cta" id="readPdf"><b>Bi</b> Read this PDF as bionic text</button>
+  </section>
+
+  <section class="row" id="siteRow" hidden>
+    <div><div class="label">On <span id="host"></span></div></div>
+    <label class="switch"><input type="checkbox" id="siteOn"><span></span></label>
+  </section>
+
+  <section>
+    <div class="preview" id="preview"></div>
+  </section>
+
+  <section class="controls">
+    <div class="two">
+      <div class="ctl">
+        <div class="ctl-head"><span class="label">Bold amount</span><span class="val" id="strengthVal"></span></div>
+        <input type="range" id="strength" min="1" max="5" step="1" aria-label="Bold amount">
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><span class="label">Fade rest</span><span class="val" id="fadeVal"></span></div>
+        <input type="range" id="fade" min="0.35" max="1" step="0.05" aria-label="Fade the rest of each word">
+      </div>
+    </div>
+    <div class="ctl inline">
+      <span class="label">Bold</span>
+      <div class="seg" id="saccade">
+        <button data-v="1">every word</button><button data-v="2">every 2nd</button><button data-v="3">every 3rd</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="aids">
+    <div class="section-title">Focus aids <span class="hint">try one, keep what helps</span></div>
+    <label class="aid" title="Dims everything except the line you're on"><input type="checkbox" id="ruler"><span class="aid-text"><span class="label">Reading ruler</span><span class="hint">dims all but your line</span></span><kbd>⌥⇧R</kbd></label>
+    <label class="aid" title="Dims other paragraphs; Option+Down/Up to step"><input type="checkbox" id="spotlight"><span class="aid-text"><span class="label">Paragraph spotlight</span><span class="hint">⌥↓ ⌥↑ to step</span></span><kbd>⌥⇧F</kbd></label>
+    <label class="aid" title="Progress bar and minutes left on long articles"><input type="checkbox" id="timeLeft"><span class="aid-text"><span class="label">Minutes left</span><span class="hint">on long articles</span></span></label>
+  </section>
+
+  <section class="actions">
+    <button id="readerView" class="btn primary" title="Option+Shift+D">Clean reader <kbd>⌥⇧D</kbd></button>
+    <button id="openReader" class="btn">Open PDF / text</button>
+  </section>
+
+  <section class="pdfrow">
+    <label class="aid small"><input type="checkbox" id="pdfAuto"><span class="aid-text"><span class="label">Always open PDFs as bionic text</span></span></label>
+  </section>
+
+  <footer>
+    <a href="#" id="shortcuts">Change shortcuts</a>
+    <span class="dot">·</span>
+    <span class="hint">⌥⇧B turns bionic off on a page</span>
+  </footer>
+
+  <script src="../core/bionic-core.js"></script>
+  <script src="../core/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

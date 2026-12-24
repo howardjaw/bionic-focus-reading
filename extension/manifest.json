@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Bionic — focus reading",
+  "short_name": "Bionic",
+  "version": "1.0.0",
+  "description": "Bionic reading for every web page, X/Twitter, blogs and PDFs, plus ADHD-friendly focus aids.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Bionic",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "contextMenus", "unlimitedStorage"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["core/bionic-core.js", "core/settings.js", "core/extract.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "toggle-bionic": {
+      "suggested_key": { "default": "Alt+Shift+B" },
+      "description": "Turn bionic text on/off on this page"
+    },
+    "reader-view": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Open this page (or PDF) in the clean Bionic Reader"
+    },
+    "toggle-ruler": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Reading ruler on/off"
+    },
+    "toggle-spotlight": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "Paragraph spotlight on/off"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    { "resources": ["reader/reader.html"], "matches": ["<all_urls>"] }
+  ]
+}

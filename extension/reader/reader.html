@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bionic reader</title>
+<meta name="claude:search" content="A focus reader that turns PDFs, articles and pasted text into bionic text, with the first letters of each word in bold. Open a PDF paper or textbook, paste text, and read in one calm column with a reading ruler, paragraph spotlight, table of contents and minutes-left counter. Works like a reader view or an e-reader, using the bionic reading style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<header id="bar">
+  <button id="tocBtn" class="icon" title="Contents (t)" aria-label="Contents">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+  <div id="titleWrap"><div id="docTitle">Bionic reader</div><div id="docSub"></div></div>
+  <div class="tools">
+    <button id="bionicBtn" class="tool on" title="Bionic text on/off (b)" aria-pressed="true"><b>Bi</b><span class="tlabel">onic</span></button>
+    <button id="focusBtn" class="tool" title="Focus aids">Focus</button>
+    <button id="aaBtn" class="tool" title="Text settings">Aa</button>
+    <button id="openBtn" class="tool primary" title="Open a PDF or paste text (o)">Open</button>
+  </div>
+  <div id="progress"><div></div></div>
+</header>
+
+<aside id="toc" hidden>
+  <div class="toc-head"><span>Contents</span><button class="icon close" data-close="toc" aria-label="Close">✕</button></div>
+  <nav id="tocList"></nav>
+</aside>
+
+<main id="main">
+  <div id="status" hidden></div>
+  <article id="content"></article>
+</main>
+
+<div id="pill" hidden></div>
+
+<!-- Text settings -->
+<div class="panel" id="aaPanel" hidden>
+  <div class="prow"><span>Bold amount</span><input type="range" id="strength" min="1" max="5" step="1"></div>
+  <div class="prow"><span>Fade rest of word</span><input type="range" id="fade" min="0.35" max="1" step="0.05"></div>
+  <div class="prow"><span>Bold every</span><div class="seg" id="saccade"><button data-v="1">word</button><button data-v="2">2nd</button><button data-v="3">3rd</button></div></div>
+  <div class="prow"><span>Text size</span><div class="stepper"><button id="sizeDown" aria-label="Smaller">A−</button><output id="sizeVal"></output><button id="sizeUp" aria-label="Bigger">A+</button></div></div>
+  <div class="prow"><span>Line spacing</span><input type="range" id="lineHeight" min="1.4" max="2.2" step="0.05"></div>
+  <div class="prow"><span>Line length</span><input type="range" id="measure" min="40" max="90" step="2"></div>
+  <div class="prow"><span>Letter spacing</span><input type="range" id="spacing" min="0" max="8" step="1"></div>
+  <div class="prow"><span>Font</span><div class="seg" id="font"><button data-v="sans">Sans</button><button data-v="readable">Hyperlegible</button><button data-v="serif">Serif</button></div></div>
+  <div class="prow"><span>Theme</span><div class="seg" id="theme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="sepia">Warm</button><button data-v="dark">Dark</button></div></div>
+</div>
+
+<!-- Focus aids -->
+<div class="panel" id="focusPanel" hidden>
+  <label class="aid"><input type="checkbox" id="ruler"><span><b>Reading ruler</b><small>Dims everything except the line you're on. Follows your pointer; on touch screens it stays put and the text scrolls under it.</small></span><kbd>r</kbd></label>
+  <label class="aid"><input type="checkbox" id="spotlight"><span><b>Paragraph spotlight</b><small>Only the current paragraph is at full strength. Step with j / k.</small></span><kbd>f</kbd></label>
+  <label class="aid"><input type="checkbox" id="timeLeft"><span><b>Minutes left</b><small>Progress and time remaining, at your reading speed.</small></span></label>
+  <div class="prow"><span>Reading speed <output id="wpmVal"></output></span><input type="range" id="wpm" min="120" max="450" step="10"></div>
+  <p class="keys">Keys: <kbd>j</kbd>/<kbd>k</kbd> next/previous paragraph · <kbd>b</kbd> bionic · <kbd>[</kbd>/<kbd>]</kbd> bold amount · <kbd>+</kbd>/<kbd>−</kbd> size · <kbd>t</kbd> contents · <kbd>o</kbd> open</p>
+</div>
+
+<!-- Open sheet -->
+<div id="openSheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-labelledby="openTitle">
+    <div class="sheet-head"><h2 id="openTitle">Open something to read</h2><button class="icon close" data-close="openSheet" aria-label="Close">✕</button></div>
+    <label id="drop" class="drop" for="fileInput">
+      <input type="file" id="fileInput" accept="application/pdf,.pdf,.txt,.md,.html,.htm,text/plain">
+      <strong>Choose a PDF</strong><span>or drop it anywhere on this page</span>
+    </label>
+    <div class="or">or paste text<span class="ext-only">, or a link to an article or PDF</span></div>
+    <textarea id="pasteBox" rows="5" placeholder="Paste anything long: an email, a chapter, a Reddit post…"></textarea>
+    <button id="pasteGo" class="btn primary">Read it</button>
+    <div id="recentWrap" hidden>
+      <h3>Pick up where you left off</h3>
+      <ul id="recent"></ul>
+    </div>
+  </div>
+</div>
+
+<div id="dropOverlay" hidden><div>Drop the PDF to read it</div></div>
+<div id="rulerTop" class="ruler" hidden></div><div id="rulerBot" class="ruler" hidden></div>
+
+<script src="../core/bionic-core.js"></script>
+<script src="../core/settings.js"></script>
+<script src="../core/extract.js"></script>
+<script src="pdf-reflow.js"></script>
+<script type="module" src="reader.js"></script>
+</body>
+</html>
